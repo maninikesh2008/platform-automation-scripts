@@ -1,0 +1,7 @@
+{
+  "title": "Platform API Overview",
+  "panels": [
+    {"type": "timeseries", "title": "Request Rate"},
+    {"type": "timeseries", "title": "Error Rate"}
+  ]
+}

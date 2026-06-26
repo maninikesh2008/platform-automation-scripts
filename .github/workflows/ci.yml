@@ -1,0 +1,47 @@
+# platform-automation-scripts
+
+![CI](https://img.shields.io/badge/CI-GitHub%20Actions-success)
+![Security](https://img.shields.io/badge/Security-Enabled-important)
+
+Python 3.12 automation toolkit for platform operations and incident response.
+
+## Architecture
+
+`mermaid
+flowchart TD
+  A[Source] --> B[Build and Validate]
+  B --> C[Security Scans]
+  C --> D[Test and Release]
+  D --> E[Operate]
+`
+"@ | Set-Content "platform-automation-scripts/README.md"
+  "MIT License
+
+Copyright (c) 2026" | Set-Content "platform-automation-scripts/LICENSE"
+  "# Contributing
+
+- Branch from main
+- Run checks
+- Open PR" | Set-Content "platform-automation-scripts/CONTRIBUTING.md"
+  "* @platform-team" | Set-Content "platform-automation-scripts/CODEOWNERS"
+  ".vscode/
+.idea/
+*.log" | Set-Content "platform-automation-scripts/.gitignore"
+  "name: Bug Report
+description: Report a defect
+labels: [bug]" | Set-Content "platform-automation-scripts/.github/ISSUE_TEMPLATE/bug_report.yml"
+  "## Summary
+- What changed and why" | Set-Content "platform-automation-scripts/.github/pull_request_template.md"
+  @"
+name: ci
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aquasecurity/trivy-action@0.24.0
+        with:
+          scan-type: config

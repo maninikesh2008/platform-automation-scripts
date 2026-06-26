@@ -1,0 +1,11 @@
+name: observability-validate
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Prometheus config
+        run: docker run --rm -v C:\Users\Anusha\github/prometheus:/etc/prometheus prom/prometheus:v2.53.0 promtool check config /etc/prometheus/prometheus.yml
